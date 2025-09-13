@@ -4,28 +4,27 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Hiring Pipeline – Sankey (MVP)</title>
-  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
   <style>
     :root{
       --bg:#f6f7fb; --card:#ffffff; --ink:#0f172a; --muted:#6b7280; --line:#e5e7eb;
-      --blue:#cfe8ff; --green:#c9f7e2; --yellow:#fff6bf; --pink:#ffd7e5; --orange:#ffe3c4;
     }
     *{box-sizing:border-box}
     body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial;background:var(--bg);color:var(--ink)}
     header{padding:16px 20px;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:3}
     header h1{margin:0;font-size:18px;font-weight:650}
     header small{color:var(--muted)}
-    main{display:grid;grid-template-columns:1.4fr .6fr;gap:16px;padding:16px;max-width:1200px;margin:0 auto}
+    main{display:grid;grid-template-columns:1.35fr .65fr;gap:16px;padding:16px;max-width:1400px;margin:0 auto}
     #chartCard,#insightCard{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
     #chartCard{padding:8px}
-    #chart{height:520px}
+    #chart{height:760px}
     #insightCard{padding:16px;display:flex;flex-direction:column}
-    .kpis{display:flex;gap:12px;margin:6px 0 12px}
+    .kpis{display:flex;gap:12px;margin:6px 0 12px;flex-wrap:wrap}
     .pill{background:#f2f4f7;border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px;color:#111827}
     #insightTitle{font-weight:700;margin:0 0 8px}
-    #insightBody{white-space:pre-wrap;line-height:1.4;color:#111827}
+    #insightBody{white-space:pre-wrap;line-height:1.45;color:#111827}
     footer{max-width:1200px;margin:8px auto 24px;color:var(--muted);text-align:center;font-size:12px}
-    @media (max-width:920px){main{grid-template-columns:1fr}#chart{height:440px}}
+    @media (max-width:920px){main{grid-template-columns:1fr}#chart{height:640px}}
   </style>
 </head>
 <body>
@@ -42,6 +41,7 @@
       <div class="kpis">
         <span class="pill" id="overall-eff">Overall efficiency: <b>Good</b></span>
         <span class="pill">MVP • Dummy data</span>
+        <span class="pill">Color‑blind safe palette</span>
       </div>
       <h3 id="insightTitle">How to use</h3>
       <div id="insightBody">Click any stage (node) or flow (link). You'll see a conversion summary here. This panel is where Step‑2 "AI Insights" will appear later.
@@ -54,194 +54,115 @@ Edit data in the <code>links</code> array inside the script below.
   <footer>Built with Plotly.js • Ready for GitHub Pages or any static host</footer>
 
   <script>
-  // --- 1) Define the pipeline stages (nodes) ---
-  const labels = [
-    'Sourced',
-    'Prescreening',
-    'Beginner round',
-    'Intermediate round',
-    'Final round',
-    'Offer Given',
-    'Offer Accepted',
-    'Offer Rejected',
-    'Awaiting',
-    'Rejected',
-    'Post Rejection Track'
-  ];
-  const idx = Object.fromEntries(labels.map((l,i)=>[l,i]));
+  (()=>{ try {
+    // ----- Palette (Okabe‑Ito: color‑blind safe) -----
+    const C = {
+      blue:   '#0072B2', // main progression
+      green:  '#009E73', // accepted
+      orange: '#E69F00', // awaiting / neutral
+      vermil: '#D55E00', // rejected
+      gray:   '#999999'
+    };
+    const tint = (hex, a)=>{ const m=hex.match(/#(..)(..)(..)/); const r=parseInt(m[1],16),g=parseInt(m[2],16),b=parseInt(m[3],16); return `rgba(${r},${g},${b},${a})`; };
 
-  // --- 2) Dummy flows (links) for feasibility ---
-  // Each item says: X candidates moved from s -> t with volume v
-  // Edit these to reflect your real pipeline; add/remove rows as needed.
-  const links = [
-    { s: 'Sourced',          t: 'Prescreening',        v: 300 },
-    { s: 'Sourced',          t: 'Rejected',            v: 100 },
+    // ----- Nodes & links -----
+    const labels = ['Sourced','Prescreening','Beginner round','Intermediate round','Final round','Offer Given','Offer Accepted','Offer Rejected','Awaiting','Rejected','Post Rejection Track'];
+    const idx = Object.fromEntries(labels.map((l,i)=>[l,i]));
 
-    { s: 'Prescreening',     t: 'Beginner round',      v: 100 },
-    { s: 'Prescreening',     t: 'Intermediate round',  v: 75  },
-    { s: 'Prescreening',     t: 'Final round',         v: 25  },
-    { s: 'Prescreening',     t: 'Rejected',            v: 100 },
+    const links = [
+      { s: 'Sourced', t: 'Prescreening', v: 300 },
+      { s: 'Sourced', t: 'Rejected', v: 100 },
+      { s: 'Prescreening', t: 'Beginner round', v: 100 },
+      { s: 'Prescreening', t: 'Intermediate round', v: 75 },
+      { s: 'Prescreening', t: 'Final round', v: 25 },
+      { s: 'Prescreening', t: 'Rejected', v: 100 },
+      { s: 'Beginner round', t: 'Intermediate round', v: 60 },
+      { s: 'Beginner round', t: 'Rejected', v: 40 },
+      { s: 'Intermediate round', t: 'Final round', v: 50 },
+      { s: 'Intermediate round', t: 'Rejected', v: 25 },
+      { s: 'Final round', t: 'Offer Given', v: 30 },
+      { s: 'Final round', t: 'Rejected', v: 20 },
+      { s: 'Offer Given', t: 'Offer Accepted', v: 10 },
+      { s: 'Offer Given', t: 'Offer Rejected', v: 15 },
+      { s: 'Offer Given', t: 'Awaiting', v: 5 },
+      { s: 'Offer Rejected', t: 'Post Rejection Track', v: 5 }
+    ];
 
-    { s: 'Beginner round',   t: 'Intermediate round',  v: 60  },
-    { s: 'Beginner round',   t: 'Rejected',            v: 40  },
+    const stageDays = {'Sourced':5,'Prescreening':4,'Beginner round':4,'Intermediate round':12,'Final round':12,'Offer Given':7,'Offer Accepted':7,'Offer Rejected':7,'Awaiting':7};
 
-    { s: 'Intermediate round',t: 'Final round',        v: 50  },
-    { s: 'Intermediate round',t: 'Rejected',           v: 25  },
+    const totalsBySource = {}; links.forEach(l => { totalsBySource[l.s] = (totalsBySource[l.s]||0) + l.v; });
 
-    { s: 'Final round',      t: 'Offer Given',         v: 30  },
-    { s: 'Final round',      t: 'Rejected',            v: 20  },
+    // Colors per node & link
+    const nodeColorMap = {
+      'Sourced': tint(C.blue,.25),'Prescreening': tint(C.blue,.25),'Beginner round': tint(C.blue,.18),'Intermediate round': tint(C.blue,.15),'Final round': tint(C.blue,.12),'Offer Given': tint(C.blue,.12),'Offer Accepted': tint(C.green,.45),'Offer Rejected': tint(C.vermil,.35),'Awaiting': tint(C.orange,.35),'Rejected': tint(C.vermil,.35),'Post Rejection Track': tint(C.vermil,.28)
+    };
+    const linkColor = (s,t)=> { if(/Rejected/.test(t) || t==='Rejected') return tint(C.vermil,.30); if(t==='Offer Accepted') return tint(C.green,.35); if(t==='Awaiting') return tint(C.orange,.35); return tint(C.blue,.25); };
 
-    { s: 'Offer Given',      t: 'Offer Accepted',      v: 10  },
-    { s: 'Offer Given',      t: 'Offer Rejected',      v: 15  },
-    { s: 'Offer Given',      t: 'Awaiting',            v: 5   },
+    // Manual layout to reduce crossings
+    const xmap = {'Sourced':0.02,'Prescreening':0.18,'Beginner round':0.36,'Intermediate round':0.52,'Final round':0.64,'Offer Given':0.78,'Offer Accepted':0.92,'Offer Rejected':0.90,'Awaiting':0.90,'Rejected':0.92,'Post Rejection Track':0.90};
+    const ymap = {'Sourced':0.20,'Prescreening':0.22,'Beginner round':0.28,'Intermediate round':0.34,'Final round':0.40,'Offer Given':0.48,'Offer Accepted':0.18,'Offer Rejected':0.64,'Awaiting':0.82,'Rejected':0.86,'Post Rejection Track':0.94};
 
-    { s: 'Offer Rejected',   t: 'Post Rejection Track',v: 5   }
-  ];
+    const sankeyData = [{
+      type:'sankey', orientation:'h', arrangement:'fixed', valueformat:',d',
+      node:{ label:labels, color:labels.map(l=>nodeColorMap[l]||'rgba(0,0,0,.08)'), pad:32, thickness:14, line:{color:'#fff', width:1}, x:labels.map(l=>xmap[l]), y:labels.map(l=>ymap[l]), customdata: labels.map(l=>stageDays[l]??0), hovertemplate:'%{label}<br>Avg stage time: %{customdata} days<extra></extra>' },
+      link:{ source:links.map(l=>idx[l.s]), target:links.map(l=>idx[l.t]), value:links.map(l=>l.v), color:links.map(l=>linkColor(l.s,l.t)), line:{color:'#fff', width:0.5}, customdata: links.map(l=>`${l.s}|${l.t}|${l.v}`), hovertemplate:'%{source.label} → %{target.label}<br>%{value} candidates<extra></extra>' }
+    }];
 
-  // --- 3) Optional: stage SLA/durations (days) to show in hovers ---
-  const stageDays = {
-    'Sourced': 5,
-    'Prescreening': 4,
-    'Beginner round': 4,
-    'Intermediate round': 12,
-    'Final round': 12,
-    'Offer Given': 7,
-    'Offer Accepted': 7,
-    'Offer Rejected': 7,
-    'Awaiting': 7
-  };
+    const layout = { paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', margin:{l:10,r:10,t:10,b:10}, font:{family:'Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial', size:12, color:'#0f172a'} };
 
-  // --- 4) Compute totals per source for conversion rates ---
-  const totalsBySource = {};
-  links.forEach(l => { totalsBySource[l.s] = (totalsBySource[l.s]||0) + l.v; });
+    Plotly.newPlot('chart', sankeyData, layout, {displayModeBar:false, responsive:true});
 
-  // --- 5) Colors (soft, readable) ---
-  const nodeColorMap = {
-    'Sourced': 'rgba(110, 168, 255, .35)',
-    'Prescreening': 'rgba(110, 168, 255, .35)',
-    'Beginner round': 'rgba(110, 168, 255, .25)',
-    'Intermediate round': 'rgba(110, 168, 255, .2)',
-    'Final round': 'rgba(110, 168, 255, .18)',
-    'Offer Given': 'rgba(100, 200, 100, .25)',
-    'Offer Accepted': 'rgba(60, 200, 140, .5)',
-    'Offer Rejected': 'rgba(255, 120, 120, .35)',
-    'Awaiting': 'rgba(250, 210, 100, .35)',
-    'Rejected': 'rgba(255, 150, 170, .35)',
-    'Post Rejection Track': 'rgba(255, 180, 190, .35)'
-  };
-  const linkColor = (s,t)=> {
-    if(/Rejected/.test(t)) return 'rgba(250, 120, 140, .35)';
-    if(t==='Offer Accepted') return 'rgba(60, 200, 140, .4)';
-    if(t==='Awaiting') return 'rgba(250, 210, 100, .35)';
-    return 'rgba(110, 168, 255, .25)';
-  };
+    // Insights
+    const insightTitle = document.getElementById('insightTitle');
+    const insightBody  = document.getElementById('insightBody');
+    const pct = (num, den) => den ? (100 * num / den) : 0;
 
-  // --- 6) Build Plotly data ---
-  const sankeyData = [{
-    type: 'sankey',
-    orientation: 'h',
-    arrangement: 'snap',
-    valueformat: ',d',
-    node: {
-      label: labels,
-      color: labels.map(l => nodeColorMap[l] || 'rgba(0,0,0,.08)'),
-      pad: 18,
-      thickness: 18,
-      line: {color: '#e5e7eb', width: 1},
-      customdata: labels, // so clicks return the label
-      hovertemplate: '%{label}<br>Avg stage time: %{customdata:,.0f} days<extra></extra>',
-      // replace customdata in hover with stageDays via transforms below
-    },
-    link: {
-      source: links.map(l => idx[l.s]),
-      target: links.map(l => idx[l.t]),
-      value:  links.map(l => l.v),
-      color:  links.map(l => linkColor(l.s,l.t)),
-      customdata: links.map(l => `${l.s}|${l.t}|${l.v}`),
-      hovertemplate: (
-        '%{customdata}'
-      ).replace('%{customdata}', '%{customdata}') // placeholder; we'll format ourselves on hover
+    function writeNodeInsight(label){
+      const out = links.filter(l=>l.s===label);
+      const inn = links.filter(l=>l.t===label);
+      const outTotal = out.reduce((a,b)=>a+b.v,0);
+      const inTotal  = inn.reduce((a,b)=>a+b.v,0);
+      const days = stageDays[label] ?? '—';
+      insightTitle.textContent = label + ' – snapshot';
+      const lines = [];
+      lines.push(`Incoming: ${inTotal.toLocaleString()} candidates`);
+      if(out.length){
+        lines.push(`Outgoing: ${outTotal.toLocaleString()} candidates across ${out.length} paths`);
+        out.forEach(o=>{ lines.push(`  ↳ ${o.t}: ${o.v.toLocaleString()} (${pct(o.v, outTotal).toFixed(1)}% of stage outflow)`); });
+      } else { lines.push('Outgoing: 0 (terminal stage)'); }
+      if(days!=='—') lines.push(`Avg time in stage: ${days} days`);
+      lines.push('\nMVP note: This is rule‑based. Step‑2 will replace this with AI‑generated insights.');
+      insightBody.textContent = lines.join('\n');
     }
-  }];
 
-  // Patch node hover to show SLA in days
-  sankeyData[0].node.customdata = labels.map(l => stageDays[l] ?? 0);
-  sankeyData[0].node.hovertemplate = '%{label}<br>Avg stage time: %{customdata} days<extra></extra>';
-
-  const layout = {
-    paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
-    margin: {l:10,r:10,t:10,b:10},
-    font: {family: 'Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial', size: 12, color: '#0f172a'}
-  };
-
-  Plotly.newPlot('chart', sankeyData, layout, {displayModeBar:false, responsive:true});
-
-  // --- 7) Insights on click (MVP: rule-based; Step-2 can swap for AI) ---
-  const insightTitle = document.getElementById('insightTitle');
-  const insightBody  = document.getElementById('insightBody');
-  const pct = (num, den) => den ? (100 * num / den) : 0;
-
-  const writeNodeInsight = (label)=>{
-    // Compute incoming/outgoing for a node
-    const out = links.filter(l=>l.s===label);
-    const inn = links.filter(l=>l.t===label);
-    const outTotal = out.reduce((a,b)=>a+b.v,0);
-    const inTotal  = inn.reduce((a,b)=>a+b.v,0);
-    const days = stageDays[label] ?? '—';
-
-    insightTitle.textContent = label + ' – snapshot';
-    const lines = [];
-    lines.push(`Incoming: ${inTotal.toLocaleString()} candidates`);
-    if(out.length){
-      lines.push(`Outgoing: ${outTotal.toLocaleString()} candidates across ${out.length} paths`);
-      out.forEach(o=>{
-        lines.push(`  ↳ ${o.t}: ${o.v.toLocaleString()} (${pct(o.v, outTotal).toFixed(1)}% of stage outflow)`);
-      });
-    } else {
-      lines.push('Outgoing: 0 (terminal stage)');
+    function writeLinkInsight(s,t,v){
+      const outTotal = totalsBySource[s] || 0;
+      insightTitle.textContent = `${s} → ${t}`;
+      const lines = [];
+      lines.push(`${v.toLocaleString()} candidates moved`);
+      lines.push(`Stage conversion: ${pct(v,outTotal).toFixed(1)}% of ${s}`);
+      if(/Rejected/.test(t)){ lines.push('Hint: Large rejection here? Consider tightening sourcing filters or improving prescreen criteria.'); }
+      if(t==='Offer Accepted'){ lines.push('Great! Track offer quality & acceptance drivers (comp, notice periods, role fit).'); }
+      lines.push('\nMVP note: Replace these heuristics with AI in Step‑2.');
+      insightBody.textContent = lines.join('\n');
     }
-    if(days!=='—') lines.push(`Avg time in stage: ${days} days`);
-    lines.push('\nMVP note: This is rule‑based. Step‑2 will replace this with AI‑generated insights.`);
-    insightBody.textContent = lines.join('\n');
-  };
 
-  const writeLinkInsight = (s,t,v)=>{
-    const outTotal = totalsBySource[s] || 0;
-    insightTitle.textContent = `${s} → ${t}`;
-    const lines = [];
-    lines.push(`${v.toLocaleString()} candidates moved`);
-    lines.push(`Stage conversion: ${pct(v,outTotal).toFixed(1)}% of ${s}`);
-    if(/Rejected/.test(t)){
-      lines.push('Hint: Large rejection here? Consider tightening sourcing filters or improving prescreen criteria.');
-    }
-    if(t==='Offer Accepted'){
-      lines.push('Great! Track offer quality & acceptance drivers (comp, notice periods, role fit).');
-    }
-    lines.push('\nMVP note: Replace these heuristics with AI in Step‑2.');
-    insightBody.textContent = lines.join('\n');
-  };
-
-  const chart = document.getElementById('chart');
-  chart.on('plotly_click', (ev)=>{
-    const p = ev.points?.[0];
-    if(!p) return;
-    // For a sankey chart, nodes & links both trigger clicks. We rely on customdata presence shape.
-    if(p.label){
-      // Node click
-      writeNodeInsight(p.label);
-    } else if(typeof p.pointNumber === 'number'){
-      // Link click: use our customdata string "s|t|v"
-      const row = sankeyData[0].link.customdata[p.pointNumber];
-      if(row){
-        const [s,t,v] = row.split('|');
-        writeLinkInsight(s,t,Number(v));
+    const chart = document.getElementById('chart');
+    chart.on('plotly_click', (ev)=>{
+      const p = ev.points?.[0]; if(!p) return;
+      if(p.label){ writeNodeInsight(p.label); }
+      else if(typeof p.pointNumber === 'number'){
+        const row = sankeyData[0].link.customdata[p.pointNumber];
+        if(row){ const [s,t,v] = row.split('|'); writeLinkInsight(s,t,Number(v)); }
       }
-    }
-  });
+    });
 
-  // Optional: programmatically set an initial insight
-  writeNodeInsight('Sourced');
-
+    writeNodeInsight('Sourced');
+  } catch (e) {
+    console.error(e);
+    const div = document.getElementById('chart');
+    if(div) div.innerHTML = '<div style="padding:16px;font:14px/1.4 system-ui">Error rendering chart (see console). '+ e.message +'</div>';
+  }})();
   </script>
 </body>
 </html>
