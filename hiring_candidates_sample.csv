@@ -1,0 +1,51 @@
+Candidate name,Position,Applied date,Contact number,Email ID,Skills,Experience,Current Employer,Current CTC,Expected CTC,Notice period,Original Status,Unified Status,Prescreening date,Tech R1 date,Tech R2 date,HR Round date,Offer Given date
+Rajesh M,Software Engineer,01/01/2024,9876543210,rajesh.m@email.com,Java Spring Boot,5,TCS,12,15,60,Joined,Offer Accepted,03/01/2024,08/01/2024,15/01/2024,20/01/2024,22/01/2024
+Vasanth V,Data Analyst,02/01/2024,9876543211,vasanth.v@email.com,SQL Python,3,Infosys,8,10,45,R1 Reject,Rejected,04/01/2024,10/01/2024,,,
+Ram Kumar,Product Manager,03/01/2024,9876543212,ram.kumar@email.com,Product Roadmap,8,Wipro,25,30,90,Offer drop,Offer Rejected,05/01/2024,11/01/2024,18/01/2024,23/01/2024,25/01/2024
+Sarath S,QA Engineer,04/01/2024,9876543213,sarath.s@email.com,Selenium,4,Cognizant,7,9,30,screening Reject,Rejected,06/01/2024,,,,
+Priya R,UX Designer,05/01/2024,9876543214,priya.r@email.com,Figma,6,HCL,15,18,60,Joined,Offer Accepted,08/01/2024,14/01/2024,22/01/2024,28/01/2024,30/01/2024
+Arun K,DevOps Engineer,06/01/2024,9876543215,arun.k@email.com,AWS Docker,5,Tech Mahindra,14,17,45,R2 Reject,Rejected,09/01/2024,15/01/2024,23/01/2024,,
+Deepa S,Business Analyst,07/01/2024,9876543216,deepa.s@email.com,BRD FRD,7,L&T Infotech,11,14,60,HR Reject,Rejected,10/01/2024,16/01/2024,24/01/2024,29/01/2024,
+Suresh P,Frontend Developer,08/01/2024,9876543217,suresh.p@email.com,ReactJS,4,Capgemini,9,12,30,Offer Rejected,Offer Rejected,11/01/2024,17/01/2024,25/01/2024,30/01/2024,01/02/2024
+Muthu R,Backend Developer,09/01/2024,9876543218,muthu.r@email.com,Node.js,5,Mindtree,13,16,60,R1 Reject,Rejected,12/01/2024,18/01/2024,,,
+Kavitha M,Data Scientist,10/01/2024,9876543219,kavitha.m@email.com,Python ML,6,Persistent,18,22,75,Joined,Offer Accepted,13/01/2024,19/01/2024,26/01/2024,31/01/2024,02/02/2024
+Anand C,Software Engineer,11/01/2024,9876543220,anand.c@email.com,Java Microservices,4,TCS,10,13,60,R2 Reject,Rejected,14/01/2024,20/01/2024,27/01/2024,,
+Bala G,Data Analyst,12/01/2024,9876543221,bala.g@email.com,Tableau PowerBI,2,Infosys,6,8,30,screening Reject,Rejected,15/01/2024,,,,
+Ganesh T,Product Manager,13/01/2024,9876543222,ganesh.t@email.com,Agile Scrum,9,Wipro,28,33,90,Back out,Offer Rejected,16/01/2024,22/01/2024,29/01/2024,03/02/2024,05/02/2024
+Hari V,QA Engineer,14/01/2024,9876543223,hari.v@email.com,Automation Testing,5,Cognizant,8,10,45,R1 Reject,Rejected,17/01/2024,23/01/2024,,,
+Lakshmi K,UX Designer,15/01/2024,9876543224,lakshmi.k@email.com,Adobe XD,7,HCL,17,20,60,Joined,Offer Accepted,18/01/2024,24/01/2024,31/01/2024,05/02/2024,07/02/2024
+Naveen R,DevOps Engineer,16/01/2024,9876543225,naveen.r@email.com,Kubernetes,6,Tech Mahindra,16,19,60,R2 Scheduled,Tech Round 2,19/01/2024,25/01/2024,01/02/2024,,
+Revathi S,Business Analyst,17/01/2024,9876543226,revathi.s@email.com,SQL JIRA,5,L&T Infotech,10,12,45,HR round scheduled,HR Round,20/01/2024,26/01/2024,02/02/2024,07/02/2024,
+Sathish K,Frontend Developer,18/01/2024,9876543227,sathish.k@email.com,Angular,3,Capgemini,7,9,30,Offer Released,Offer Given,21/01/2024,27/01/2024,03/02/2024,08/02/2024,10/02/2024
+Thiru M,Backend Developer,19/01/2024,9876543228,thiru.m@email.com,Python Django,4,Mindtree,11,14,60,screening scheduled,Prescreening,22/01/2024,,,,
+Uma P,Data Scientist,20/01/2024,9876543229,uma.p@email.com,R TensorFlow,5,Persistent,16,20,75,R1 Scheduled,Tech Round 1,23/01/2024,29/01/2024,,,
+Vikram S,Software Engineer,21/01/2024,9876543230,vikram.s@email.com,C# .NET,6,TCS,14,17,60,R1 Reject,Rejected,24/01/2024,30/01/2024,,,
+Aarthi R,Data Analyst,22/01/2024,aarthi.r@email.com,Excel VBA,4,Infosys,9,11,45,R2 Reject,Rejected,25/01/2024,31/01/2024,07/02/2024,,,
+Chandru M,Product Manager,23/01/2024,9876543232,chandru.m@email.com,JIRA Confluence,7,Wipro,22,26,90,HR Reject,Rejected,26/01/2024,01/02/2024,08/02/2024,13/02/2024,
+Divya B,QA Engineer,24/01/2024,9876543233,divya.b@email.com,Cypress,3,Cognizant,6,8,30,Joined,Offer Accepted,27/01/2024,02/02/2024,09/02/2024,14/02/2024,16/02/2024
+Eswar G,UX Designer,25/01/2024,9876543234,eswar.g@email.com,Sketch InVision,5,HCL,14,17,60,R1 Reject,Rejected,28/01/2024,03/02/2024,,,
+Gokul N,DevOps Engineer,26/01/2024,9876543235,gokul.n@email.com,Jenkins Ansible,4,Tech Mahindra,12,15,45,R2 select,Tech Round 2,29/01/2024,04/02/2024,11/02/2024,,
+Hema S,Business Analyst,27/01/2024,9876543236,hema.s@email.com,Agile,6,L&T Infotech,12,15,60,Joined,Offer Accepted,30/01/2024,05/02/2024,12/02/2024,17/02/2024,19/02/2024
+Imran K,Frontend Developer,28/01/2024,9876543237,imran.k@email.com,Vue.js,5,Capgemini,11,14,60,R1 Reject,Rejected,31/01/2024,06/02/2024,,,
+Janani R,Backend Developer,29/01/2024,9876543238,janani.r@email.com,Ruby on Rails,6,Mindtree,15,18,75,Offer Rejected,Offer Rejected,01/02/2024,07/02/2024,14/02/2024,19/02/2024,21/02/2024
+Karthi P,Data Scientist,30/01/2024,9876543239,karthi.p@email.com,scikit-learn,4,Persistent,15,19,60,Joined,Offer Accepted,02/02/2024,08/02/2024,15/02/2024,20/02/2024,22/02/2024
+Mani S,Software Engineer,31/01/2024,9876543240,mani.s@email.com,Go,5,TCS,13,16,45,R1 Reject,Rejected,03/02/2024,09/02/2024,,,
+Nandhini S,Data Analyst,01/02/2024,9876543241,nandhini.s@email.com,Python Pandas,3,Infosys,7,9,30,R2 Reject,Rejected,04/02/2024,10/02/2024,17/02/2024,,
+Oviya M,Product Manager,02/02/2024,9876543242,oviya.m@email.com,Market Research,6,Wipro,20,24,90,HR Reject,Rejected,05/02/2024,11/02/2024,18/02/2024,23/02/2024,
+Prabhu D,QA Engineer,03/02/2024,9876543243,prabhu.d@email.com,JMeter,7,Cognizant,10,13,60,Joined,Offer Accepted,06/02/2024,12/02/2024,19/02/2024,24/02/2024,26/02/2024
+Queen R,UX Designer,04/02/2024,9876543244,queen.r@email.com,User Research,4,HCL,12,15,45,R1 Reject,Rejected,07/02/2024,13/02/2024,,,
+Raja S,DevOps Engineer,05/02/2024,9876543245,raja.s@email.com,Terraform,5,Tech Mahindra,15,18,60,R2 Reject,Rejected,08/02/2024,14/02/2024,21/02/2024,,
+Sandhya T,Business Analyst,06/02/2024,9876543246,sandhya.t@email.com,Visio,8,L&T Infotech,14,17,75,Joined,Offer Accepted,09/02/2024,15/02/2024,22/02/2024,27/02/2024,29/02/2024
+Vijay A,Frontend Developer,07/02/2024,9876543247,vijay.a@email.com,HTML CSS JS,2,Capgemini,5,7,30,screening Reject,Rejected,10/02/2024,,,,
+Yazhini S,Backend Developer,08/02/2024,9876543248,yazhini.s@email.com,PHP Laravel,4,Mindtree,10,13,60,Offer Rejected,Offer Rejected,11/02/2024,17/02/2024,24/02/2024,29/02/2024,02/03/2024
+Zara P,Data Scientist,09/02/2024,9876543249,zara.p@email.com,PyTorch,6,Persistent,19,23,90,Joined,Offer Accepted,12/02/2024,18/02/2024,25/02/2024,01/03/2024,03/03/2024
+Kumar V,Software Engineer,10/02/2024,9876543250,kumar.v@email.com,Python,3,TCS,8,10,45,R1 Reject,Rejected,13/02/2024,19/02/2024,,,
+Shankar G,Data Analyst,11/02/2024,9876543251,shankar.g@email.com,SQL,5,Infosys,10,13,60,R2 Reject,Rejected,14/02/2024,20/02/2024,27/02/2024,,
+Geetha P,Product Manager,12/02/2024,geetha.p@email.com,Aha!,10,Wipro,30,35,90,HR Reject,Rejected,15/02/2024,21/02/2024,28/02/2024,04/03/2024,,
+Mohan R,QA Engineer,13/02/2024,9876543253,mohan.r@email.com,Postman,4,Cognizant,7,9,30,Joined,Offer Accepted,16/02/2024,22/02/2024,29/02/2024,05/03/2024,07/03/2024
+Nancy J,UX Designer,14/02/2024,9876543254,nancy.j@email.com,Wireframing,5,HCL,13,16,60,screening Reject,Rejected,17/02/2024,,,,
+Robert K,DevOps Engineer,15/02/2024,9876543255,robert.k@email.com,CircleCI,6,Tech Mahindra,17,20,75,R1 Reject,Rejected,18/02/2024,24/02/2024,,,
+Stella M,Business Analyst,16/02/2024,9876543256,stella.m@email.com,Requirement Gathering,7,L&T Infotech,13,16,60,R2 Reject,Rejected,19/02/2024,25/02/2024,03/03/2024,,
+Udhay S,Frontend Developer,17/02/2024,9876543257,udhay.s@email.com,Svelte,3,Capgemini,8,10,45,HR Reject,Rejected,20/02/2024,26/02/2024,04/03/2024,09/03/2024,
+Vennila R,Backend Developer,18/02/2024,vennila.r@email.com,Java,5,Mindtree,12,15,60,Joined,Offer Accepted,21/02/2024,27/02/2024,05/03/2024,10/03/2024,12/03/2024,
+Xavier D,Data Scientist,19/02/2024,9876543259,xavier.d@email.com,Keras,4,Persistent,14,18,60,R1 Reject,Rejected,22/02/2024,28/02/2024,,,
